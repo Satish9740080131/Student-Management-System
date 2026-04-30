@@ -1,0 +1,294 @@
+{
+  "info": {
+    "name": "Student Management System API",
+    "description": "Complete API collection for SMS backend. Set {{base_url}} = http://localhost:8000/api and {{token}} = your access token.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "base_url", "value": "http://localhost:8000/api" },
+    { "key": "token",    "value": "" },
+    { "key": "refresh",  "value": "" }
+  ],
+  "item": [
+    {
+      "name": "Auth",
+      "item": [
+        {
+          "name": "Login (Admin)",
+          "event": [{ "listen": "test", "script": { "exec": [
+            "var json = pm.response.json();",
+            "pm.collectionVariables.set('token', json.access);",
+            "pm.collectionVariables.set('refresh', json.refresh);"
+          ], "type": "text/javascript" } }],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\"username\": \"admin\", \"password\": \"admin123\"}" },
+            "url": { "raw": "{{base_url}}/auth/login/", "host": ["{{base_url}}"], "path": ["auth", "login", ""] }
+          }
+        },
+        {
+          "name": "Login (Teacher)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\"username\": \"teacher1\", \"password\": \"teach123\"}" },
+            "url": { "raw": "{{base_url}}/auth/login/", "host": ["{{base_url}}"], "path": ["auth", "login", ""] }
+          }
+        },
+        {
+          "name": "Login (Student)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\"username\": \"student1\", \"password\": \"stud123\"}" },
+            "url": { "raw": "{{base_url}}/auth/login/", "host": ["{{base_url}}"], "path": ["auth", "login", ""] }
+          }
+        },
+        {
+          "name": "Refresh Token",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\"refresh\": \"{{refresh}}\"}" },
+            "url": { "raw": "{{base_url}}/auth/refresh/", "host": ["{{base_url}}"], "path": ["auth", "refresh", ""] }
+          }
+        },
+        {
+          "name": "Me (Current User)",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": { "raw": "{{base_url}}/auth/me/", "host": ["{{base_url}}"], "path": ["auth", "me", ""] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Admin - Users",
+      "item": [
+        {
+          "name": "List All Users",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": { "raw": "{{base_url}}/admin/users/", "host": ["{{base_url}}"], "path": ["admin", "users", ""] }
+          }
+        },
+        {
+          "name": "List Students",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": { "raw": "{{base_url}}/admin/users/?role=student", "host": ["{{base_url}}"], "path": ["admin", "users", ""], "query": [{ "key": "role", "value": "student" }] }
+          }
+        },
+        {
+          "name": "Create User",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }, { "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\"username\": \"newstudent\", \"password\": \"pass123\", \"role\": \"student\", \"first_name\": \"New\", \"last_name\": \"Student\", \"email\": \"new@sms.com\"}" },
+            "url": { "raw": "{{base_url}}/admin/users/", "host": ["{{base_url}}"], "path": ["admin", "users", ""] }
+          }
+        },
+        {
+          "name": "Update User",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }, { "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\"phone\": \"9876543210\"}" },
+            "url": { "raw": "{{base_url}}/admin/users/3/", "host": ["{{base_url}}"], "path": ["admin", "users", "3", ""] }
+          }
+        },
+        {
+          "name": "Delete User",
+          "request": {
+            "method": "DELETE",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": { "raw": "{{base_url}}/admin/users/99/", "host": ["{{base_url}}"], "path": ["admin", "users", "99", ""] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Admin - Academics",
+      "item": [
+        {
+          "name": "List Classrooms",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": { "raw": "{{base_url}}/admin/classrooms/", "host": ["{{base_url}}"], "path": ["admin", "classrooms", ""] }
+          }
+        },
+        {
+          "name": "Create Classroom",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }, { "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\"name\": \"BCA Sem 4 A\", \"department\": 1, \"semester\": 4, \"academic_year\": \"2024-2025\"}" },
+            "url": { "raw": "{{base_url}}/admin/classrooms/", "host": ["{{base_url}}"], "path": ["admin", "classrooms", ""] }
+          }
+        },
+        {
+          "name": "List Subjects",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": { "raw": "{{base_url}}/admin/subjects/", "host": ["{{base_url}}"], "path": ["admin", "subjects", ""] }
+          }
+        },
+        {
+          "name": "Create Subject",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }, { "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\"name\": \"Operating Systems\", \"code\": \"OS401\", \"department\": 1, \"max_marks\": 100, \"credits\": 4}" },
+            "url": { "raw": "{{base_url}}/admin/subjects/", "host": ["{{base_url}}"], "path": ["admin", "subjects", ""] }
+          }
+        },
+        {
+          "name": "Enroll Student",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }, { "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\"student\": 3, \"classroom\": 1}" },
+            "url": { "raw": "{{base_url}}/admin/enroll/", "host": ["{{base_url}}"], "path": ["admin", "enroll", ""] }
+          }
+        },
+        {
+          "name": "Assign Subject to Teacher",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }, { "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\"teacher\": 2, \"subject\": 1, \"classroom\": 1}" },
+            "url": { "raw": "{{base_url}}/admin/assign-subject/", "host": ["{{base_url}}"], "path": ["admin", "assign-subject", ""] }
+          }
+        },
+        {
+          "name": "Admin Stats",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": { "raw": "{{base_url}}/admin/stats/", "host": ["{{base_url}}"], "path": ["admin", "stats", ""] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Teacher",
+      "item": [
+        {
+          "name": "My Classes",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": { "raw": "{{base_url}}/teacher/my-classes/", "host": ["{{base_url}}"], "path": ["teacher", "my-classes", ""] }
+          }
+        },
+        {
+          "name": "My Subjects",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": { "raw": "{{base_url}}/teacher/my-subjects/", "host": ["{{base_url}}"], "path": ["teacher", "my-subjects", ""] }
+          }
+        },
+        {
+          "name": "Class Students",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": { "raw": "{{base_url}}/teacher/class/1/students/", "host": ["{{base_url}}"], "path": ["teacher", "class", "1", "students", ""] }
+          }
+        },
+        {
+          "name": "Upload Results (Bulk)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }, { "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\"classroom\": 1, \"subject\": 1, \"results\": [{\"student\": 3, \"marks_obtained\": 85, \"remarks\": \"Good\"}, {\"student\": 4, \"marks_obtained\": 72, \"remarks\": \"\"}]}" },
+            "url": { "raw": "{{base_url}}/teacher/results/upload/", "host": ["{{base_url}}"], "path": ["teacher", "results", "upload", ""] }
+          }
+        },
+        {
+          "name": "Update Result",
+          "request": {
+            "method": "PATCH",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }, { "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\"marks_obtained\": 90, \"remarks\": \"Excellent\"}" },
+            "url": { "raw": "{{base_url}}/teacher/results/update/1/", "host": ["{{base_url}}"], "path": ["teacher", "results", "update", "1", ""] }
+          }
+        },
+        {
+          "name": "Class Results",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": { "raw": "{{base_url}}/teacher/class/1/results/", "host": ["{{base_url}}"], "path": ["teacher", "class", "1", "results", ""] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Student",
+      "item": [
+        {
+          "name": "My Results (All)",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": { "raw": "{{base_url}}/student/my-results/", "host": ["{{base_url}}"], "path": ["student", "my-results", ""] }
+          }
+        },
+        {
+          "name": "My Results (By Classroom)",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": { "raw": "{{base_url}}/student/my-results/1/", "host": ["{{base_url}}"], "path": ["student", "my-results", "1", ""] }
+          }
+        },
+        {
+          "name": "My Profile",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": { "raw": "{{base_url}}/student/my-profile/", "host": ["{{base_url}}"], "path": ["student", "my-profile", ""] }
+          }
+        },
+        {
+          "name": "Update Profile",
+          "request": {
+            "method": "PATCH",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }, { "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\"phone\": \"9876543210\", \"address\": \"123 Main St, City\"}" },
+            "url": { "raw": "{{base_url}}/student/my-profile/", "host": ["{{base_url}}"], "path": ["student", "my-profile", ""] }
+          }
+        },
+        {
+          "name": "Announcements",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": { "raw": "{{base_url}}/student/announcements/", "host": ["{{base_url}}"], "path": ["student", "announcements", ""] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "PDF Report",
+      "item": [
+        {
+          "name": "Download Report Card PDF",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": { "raw": "{{base_url}}/results/report/pdf/3/1/", "host": ["{{base_url}}"], "path": ["results", "report", "pdf", "3", "1", ""] }
+          }
+        }
+      ]
+    }
+  ]
+}

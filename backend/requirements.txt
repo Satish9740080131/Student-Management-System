@@ -1,0 +1,12 @@
+# Purpose: Pinned Python dependencies for the SMS backend
+# Note: Using PyMySQL as pure-Python MySQL driver (mysqlclient requires C compiler)
+# Note: Pillow version is latest compatible with Python 3.14
+
+Django==4.2.9
+djangorestframework==3.15.1
+djangorestframework-simplejwt==5.3.1
+django-cors-headers==4.3.1
+reportlab==4.1.0
+Pillow==12.2.0
+PyMySQL==1.1.2
+cryptography==47.0.0
